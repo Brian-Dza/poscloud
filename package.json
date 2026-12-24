@@ -1,0 +1,26 @@
+{
+  "name": "poscloud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POSCloud — Gestor de Inventario y Punto de Venta (POS) Multi-sucursal SaaS Multi-tenant",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm.cmd run build -w packages/shared && npm.cmd run build -w apps/api && npm.cmd run build -w apps/web",
+    "build:shared": "npm.cmd run build -w packages/shared",
+    "typecheck": "npm.cmd run build -w packages/shared && npm.cmd run typecheck -w packages/shared && npm.cmd run typecheck -w apps/api && npm.cmd run typecheck -w apps/web",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm.cmd run dev -w apps/api\" \"npm.cmd run dev -w apps/web\"",
+    "test": "npm.cmd run build -w packages/shared && npm.cmd run test -w packages/shared && npm.cmd run test -w apps/api",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:push": "npm.cmd run db:push -w apps/api",
+    "db:seed": "npm.cmd run db:seed -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.9.3"
+  }
+}
